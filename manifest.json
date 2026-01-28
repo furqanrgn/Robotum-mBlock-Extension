@@ -1,0 +1,44 @@
+{
+    "id": "robotum_uno2",
+    "iconURL": "robotum_uno2/imgs/d6c8cad5_1650316777144.jpg",
+    "coverURL": "./res/d6c8cad5_1650316777144.jpg",
+    "name": {
+        "zh": "Robotum Uno1",
+        "de": "Robotum Uno1",
+        "es": "Robotum Uno1",
+        "fr": "Robotum Uno1",
+        "id": "Robotum Uno1",
+        "ja": "Robotum Uno1",
+        "ja-jph": "Robotum Uno1",
+        "ko": "Robotum Uno1",
+        "pl": "Robotum Uno1",
+        "uk": "Robotum Uno1",
+        "zh-hant": "Robotum Uno1",
+        "nl": "Robotum Uno1",
+        "it": "Robotum Uno1",
+        "hr": "Robotum Uno1",
+        "ru": "Robotum Uno1",
+        "pt": "Robotum Uno1",
+        "fi": "Robotum Uno1",
+        "tr": "Robotum Uno1",
+        "tk": "Robotum Uno1",
+        "en": "Robotum Uno1"
+    },
+    "description": {},
+    "main": "robotum_uno2/index.js",
+    "codeTypes": [
+        "arduinoc"
+    ],
+    "device": true,
+    "sortId": 999,
+    "version": "0.0.1",
+    "extApiVersion": [],
+    "platform": [
+        "mblockpc",
+        "mblockweb"
+    ],
+    "homepage": "https://robotum.net/",
+    "feature": [
+        "worker"
+    ]
+}

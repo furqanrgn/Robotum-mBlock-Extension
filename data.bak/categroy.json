@@ -1,0 +1,54 @@
+[
+    {
+        "eid": "45153",
+        "identify": "CATEGORY_PIN",
+        "name": "Pin",
+        "menuIconURI": "",
+        "blockIcon": "",
+        "colors": "#0079FF",
+        "sort": 999,
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "82807"
+    },
+    {
+        "eid": "45153",
+        "identify": "CATEGORY_SERIALPORT",
+        "name": "Seri Port",
+        "menuIconURI": "",
+        "blockIcon": "",
+        "colors": "#7ED321",
+        "sort": 999,
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "82808"
+    },
+    {
+        "eid": "45153",
+        "identify": "CATEGORY_DATA",
+        "name": "Veri",
+        "menuIconURI": "",
+        "blockIcon": "",
+        "colors": "#AB47BC",
+        "sort": 999,
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "82809"
+    },
+    {
+        "eid": "45153",
+        "identify": "CATEGORY_SENSOR",
+        "name": "Sensör",
+        "menuIconURI": "",
+        "blockIcon": "",
+        "colors": "#42CCFF",
+        "sort": 999,
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "82810"
+    }
+]

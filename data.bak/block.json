@@ -1,0 +1,1498 @@
+[
+    {
+        "cid": "data",
+        "name": "@[变量下拉框](fieldVariable)",
+        "opcode": "data_variable",
+        "args": [
+            {
+                "type": "fieldVariable",
+                "name": "VARIABLE",
+                "val": "",
+                "menus": [
+                    {
+                        "text": "",
+                        "value": ""
+                    }
+                ]
+            }
+        ],
+        "codes": {
+            "python": {
+                "product": "",
+                "import": "",
+                "lib": "",
+                "code": "[`get_variable('{VARIABLE}')`, 0]",
+                "loop": ""
+            }
+        },
+        "generatorCode": false,
+        "blockType": "number",
+        "checkboxInFlyout": true,
+        "sort": 999,
+        "eid": "45153",
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790081"
+    },
+    {
+        "cid": "data",
+        "name": "将 @[变量下拉框](fieldVariable) 设定为 @[数字](number)",
+        "opcode": "data_setvariableto",
+        "args": [
+            {
+                "type": "fieldVariable",
+                "name": "VARIABLE",
+                "val": "",
+                "menus": [
+                    {
+                        "text": "",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "type": "number",
+                "name": "VALUE",
+                "val": 0
+            }
+        ],
+        "codes": {
+            "python": {
+                "product": "",
+                "import": "",
+                "lib": "",
+                "code": "set_variable('{VARIABLE}', {VALUE})\n",
+                "loop": ""
+            }
+        },
+        "generatorCode": false,
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "sort": 999,
+        "eid": "45153",
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790082"
+    },
+    {
+        "cid": "data",
+        "name": "将 @[变量下拉框](fieldVariable) 的值增加 @[数字](number)",
+        "opcode": "data_changevariableby",
+        "args": [
+            {
+                "type": "fieldVariable",
+                "name": "VARIABLE",
+                "val": "",
+                "menus": [
+                    {
+                        "text": "",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "type": "number",
+                "name": "VALUE",
+                "val": 1
+            }
+        ],
+        "codes": {
+            "python": {
+                "product": "",
+                "import": "",
+                "lib": "",
+                "code": "set_variable('{VARIABLE}', get_variable('{VARIABLE}') + {VALUE})\n",
+                "loop": ""
+            }
+        },
+        "generatorCode": false,
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "sort": 999,
+        "eid": "45153",
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790083"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "opcode": "getDigital",
+        "blockType": "boolean",
+        "name": "@[Image](image) Dijital Pin Oku @[Number](number) ",
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "gap": 12,
+        "checkboxInFlyout": false,
+        "generatorCode": false,
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/643e0a6d_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "PORT",
+                "val": 9
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n    if (isNaN(args.PORT)) {\n        return '';\n    }\n    arduinoBoard.pinMode(Number(args.PORT), arduinoBoard.MODES.INPUT);\n    return new Promise(resolve => {\n        arduinoBoard.digitalRead(Number(args.PORT), (value) => {\n            resolve(value);\n        })\n    })\n}"
+        },
+        "sort": 999,
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "pinMode(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,INPUT);",
+                "code": "digitalRead(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/)",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790084"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) Analog Pin Oku (A) @[Number](number) ",
+        "opcode": "getAnalog",
+        "blockType": "number",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/7ab3a931_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "PORT",
+                "val": 0
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n    if (isNaN(args.PORT)) {\n        return '';\n    }\n    arduinoBoard.pinMode(Number(args.PORT), arduinoBoard.MODES.INPUT);\n    return new Promise(resolve => {\n        arduinoBoard.analogRead(Number(args.PORT), (value) => {\n            resolve(value);\n        })\n    })\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "pinMode(A0+/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,INPUT);",
+                "code": "analogRead(A0+/*{{this.PORT === 'None' ? 0 : this.PORT}}*/)",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790085"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) Sayısal Pin @[Number](number) Durumunu @[Dropdown](fieldMenu) ",
+        "opcode": "setDigital",
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/cafb9413_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "PORT",
+                "val": 9
+            },
+            {
+                "type": "fieldMenu",
+                "name": "LEVEL",
+                "val": "1",
+                "menus": [
+                    {
+                        "text": "Yüksek",
+                        "value": "1"
+                    },
+                    {
+                        "text": "Düşük",
+                        "value": "0"
+                    }
+                ]
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n  if (isNaN(args.PORT)) {\n    return;\n  }\n  arduinoBoard.pinMode(Number(args.PORT), arduinoBoard.MODES.OUTPUT);\n  arduinoBoard.digitalWrite(Number(args.PORT), Number(args.LEVEL))\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "pinMode(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,OUTPUT);",
+                "code": "digitalWrite(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,/*{{this.LEVEL === 'None' ? 0 : this.LEVEL}}*/);",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790086"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) Pin @[Number](number) Darbe Oku (Zaman Aşımı: @[Number](number))",
+        "opcode": "getPulse",
+        "blockType": "number",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/eb0beb87_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "PORT",
+                "val": 13
+            },
+            {
+                "type": "number",
+                "name": "TIME",
+                "val": 20000
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n    arduinoBoard.sendOneWireDelay(Number(args.PORT), Number(args.TIME))\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "pinMode(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,INPUT);",
+                "code": "pulseIn(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,HIGH,/*{{this.TIME === 'None' ? 0 : this.TIME}}*/)",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790087"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) PWM Pin @[Number](number) Çıkışını @[Number](number) Yap",
+        "opcode": "setPwm",
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/3da2a2f9_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "PORT",
+                "val": 5
+            },
+            {
+                "type": "number",
+                "name": "POWER",
+                "val": 0
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n    if (isNaN(args.PORT) || isNaN(args.POWER)) {\n        return;\n    }\n    arduinoBoard.pinMode(Number(args.PORT), arduinoBoard.MODES.PWM);\n    arduinoBoard.analogWrite(Number(args.PORT), Number(args.POWER));\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "pinMode(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,OUTPUT);",
+                "code": "analogWrite(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,/*{{this.POWER === 'None' ? 0 : this.POWER}}*/);",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790088"
+    },
+    {
+        "eid": "45153",
+        "cid": "events",
+        "name": "Arduino Başladığında",
+        "opcode": "arduino_when_board_launch",
+        "blockType": "hat",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": true,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    // TODO\n}",
+            "onAdd": "(app, device, block) => {\n  // TODO\n}",
+            "onRemove": "(app, device, block) => {\n  // TODO\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "#include <Arduino.h>\r\n#include <Wire.h>\r\n#include <SoftwareSerial.h>\r\n",
+                "declare": "",
+                "setup": "",
+                "code": "/*{$BRANCH}*/",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790089"
+    },
+    {
+        "eid": "45153",
+        "cid": "control",
+        "name": "Sürekli Tekrarla",
+        "opcode": "control_forever",
+        "blockType": "conditional",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n  // JavaScript code\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "",
+                "code": "/*{{'while(1) {'}}*/\r\n    /*{$BRANCH1}*/\r\n    _loop();\r\n}",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790090"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) Pin @[Number](number) @[Dropdown](fieldMenu) Notasını @[Number](number) Vuruş Çal",
+        "opcode": "setTone",
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/fa0cae3b_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "PORT",
+                "val": 9
+            },
+            {
+                "type": "fieldMenu",
+                "name": "NOTE",
+                "val": "262",
+                "menus": [
+                    {
+                        "text": "C2",
+                        "value": "65"
+                    },
+                    {
+                        "text": "D2",
+                        "value": "73"
+                    },
+                    {
+                        "text": "E2",
+                        "value": "82"
+                    },
+                    {
+                        "text": "F2",
+                        "value": "87"
+                    },
+                    {
+                        "text": "G2",
+                        "value": "98"
+                    },
+                    {
+                        "text": "A2",
+                        "value": "110"
+                    },
+                    {
+                        "text": "B2",
+                        "value": "123"
+                    },
+                    {
+                        "text": "C3",
+                        "value": "131"
+                    },
+                    {
+                        "text": "D3",
+                        "value": "147"
+                    },
+                    {
+                        "text": "E3",
+                        "value": "165"
+                    },
+                    {
+                        "text": "F3",
+                        "value": "175"
+                    },
+                    {
+                        "text": "G3",
+                        "value": "196"
+                    },
+                    {
+                        "text": "A3",
+                        "value": "220"
+                    },
+                    {
+                        "text": "B3",
+                        "value": "247"
+                    },
+                    {
+                        "text": "C4",
+                        "value": "262"
+                    },
+                    {
+                        "text": "D4",
+                        "value": "294"
+                    },
+                    {
+                        "text": "E4",
+                        "value": "330"
+                    },
+                    {
+                        "text": "F4",
+                        "value": "349"
+                    },
+                    {
+                        "text": "G4",
+                        "value": "392"
+                    },
+                    {
+                        "text": "A4",
+                        "value": "440"
+                    },
+                    {
+                        "text": "B4",
+                        "value": "494"
+                    },
+                    {
+                        "text": "C5",
+                        "value": "523"
+                    },
+                    {
+                        "text": "D5",
+                        "value": "587"
+                    },
+                    {
+                        "text": "E5",
+                        "value": "659"
+                    },
+                    {
+                        "text": "F5",
+                        "value": "698"
+                    },
+                    {
+                        "text": "G5",
+                        "value": "784"
+                    },
+                    {
+                        "text": "A5",
+                        "value": "880"
+                    },
+                    {
+                        "text": "B5",
+                        "value": "988"
+                    },
+                    {
+                        "text": "C6",
+                        "value": "1047"
+                    },
+                    {
+                        "text": "D6",
+                        "value": "1175"
+                    },
+                    {
+                        "text": "E6",
+                        "value": "1319"
+                    },
+                    {
+                        "text": "F6",
+                        "value": "1397"
+                    },
+                    {
+                        "text": "G6",
+                        "value": "1568"
+                    },
+                    {
+                        "text": "A6",
+                        "value": "1760"
+                    },
+                    {
+                        "text": "B6",
+                        "value": "1976"
+                    },
+                    {
+                        "text": "C7",
+                        "value": "2093"
+                    },
+                    {
+                        "text": "D7",
+                        "value": "2349"
+                    },
+                    {
+                        "text": "E7",
+                        "value": "2637"
+                    },
+                    {
+                        "text": "F7",
+                        "value": "2794"
+                    },
+                    {
+                        "text": "G7",
+                        "value": "3136"
+                    },
+                    {
+                        "text": "A7",
+                        "value": "3520"
+                    },
+                    {
+                        "text": "B7",
+                        "value": "3951"
+                    },
+                    {
+                        "text": "C8",
+                        "value": "4186"
+                    }
+                ]
+            },
+            {
+                "type": "number",
+                "name": "BEAT",
+                "val": 0.25
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n  let port = parseInt(args.PORT);\n  let note = parseInt(args.NOTE);\n  let beat = parseInt(args.BEAT);\n  await engine.ArduinoBuzzer(port, note, beat).runAwait();\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "pinMode(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,OUTPUT);",
+                "code": "tone(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/,/*{NOTE}*/,/*{{this.BEAT === 'None' ? 0 : this.BEAT}}*/*1000);\r\ndelay(/*{{this.BEAT === 'None' ? 0 : this.BEAT}}*/*1000);",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790091"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) Servo Pin @[Number](number) Açısını @[Number](number) Derece Yap",
+        "opcode": "setServo",
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/03b9e7b2_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "PORT",
+                "val": 9
+            },
+            {
+                "type": "number",
+                "name": "ANGLE",
+                "val": 90
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n    if (isNaN(args.PORT) || isNaN(args.ANGLE)) {\n        return;\n    }\n    let port = parseInt(Number(args.PORT));\n    let angle = parseInt(Number(args.ANGLE));\n    arduinoBoard.pinMode(port, arduinoBoard.MODES.SERVO);\n    arduinoBoard.servoWrite(port, angle);\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "#include <Servo.h>",
+                "declare": "Servo servo_/*{{this.PORT === 'None' ? 0 : this.PORT}}*/;",
+                "setup": "servo_/*{{this.PORT === 'None' ? 0 : this.PORT}}*/.attach(/*{{this.PORT === 'None' ? 0 : this.PORT}}*/);",
+                "code": "servo_/*{{this.PORT === 'None' ? 0 : this.PORT}}*/.write(/*{{this.ANGLE === 'None' ? 0 : this.ANGLE}}*/);",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790092"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) Kesme Pini @[Dropdown](fieldMenu) Modu @[Dropdown](fieldMenu) Olduğunda Çalıştır",
+        "opcode": "suspend",
+        "blockType": "conditional",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/195eda59_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "fieldMenu",
+                "name": "PORT",
+                "val": "2",
+                "menus": [
+                    {
+                        "text": "2",
+                        "value": "2"
+                    },
+                    {
+                        "text": "3",
+                        "value": "3"
+                    }
+                ]
+            },
+            {
+                "type": "fieldMenu",
+                "name": "MODE",
+                "val": "RISING",
+                "menus": [
+                    {
+                        "text": "Yükselen",
+                        "value": "RISING"
+                    },
+                    {
+                        "text": "Düşen",
+                        "value": "FALLING"
+                    },
+                    {
+                        "text": "Değişim",
+                        "value": "CHANGE"
+                    },
+                    {
+                        "text": "Düşük",
+                        "value": "LOW"
+                    }
+                ]
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    // TODO\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "void ISR_/*{MODE}*/_/*{PORT}*/_/*{$INDEX}*/() {\r\n    /*{$BRANCH1}*/\r\n}",
+                "setup": "pinMode(/*{PORT}*/, INPUT);",
+                "code": "attachInterrupt(digitalPinToInterrupt(/*{PORT}*/), ISR_/*{MODE}*/_/*{PORT}*/_/*{$INDEX}*/, /*{MODE}*/);",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790093"
+    },
+    {
+        "eid": "45153",
+        "cid": "82807",
+        "name": "@[Image](image) Kesme Pini @[Dropdown](fieldMenu) İptal Et",
+        "opcode": "cancelSuspend",
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/78e012f3_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "fieldMenu",
+                "name": "PORT",
+                "val": "2",
+                "menus": [
+                    {
+                        "text": "2",
+                        "value": "2"
+                    },
+                    {
+                        "text": "3",
+                        "value": "3"
+                    }
+                ]
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    // TODO\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "pinMode(/*{PORT}*/, INPUT);",
+                "code": "detachInterrupt(digitalPinToInterrupt(/*{PORT}*/));",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790094"
+    },
+    {
+        "eid": "45153",
+        "cid": "82808",
+        "opcode": "serialWrite",
+        "blockType": "command",
+        "name": "@[Image](image) Seri Porta @[String](string) Yaz ",
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "gap": 12,
+        "checkboxInFlyout": false,
+        "generatorCode": false,
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/e21c661d_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "string",
+                "name": "TEXT",
+                "val": "hello",
+                "checkNumber": false
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    let data = [];\n    let sourceData = args.TEXT;\n    for (let i = 0; i < sourceData.length; i++) {\n        data.push(sourceData.charCodeAt(i));\n    }\n    arduinoBoard.serialWrite(arduinoBoard.SERIAL_PORT_IDs.HW_SERIAL1, data)\n}"
+        },
+        "sort": 999,
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "Serial.begin(115200);",
+                "code": "Serial.println(/*{TEXT}*/);",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790095"
+    },
+    {
+        "eid": "45153",
+        "cid": "82808",
+        "name": "@[Image](image) Seri Porttaki Okunabilir Bayt Sayısı",
+        "opcode": "getSerialAvailable",
+        "blockType": "number",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/e7408e4d_robotumbeyazlogokucuk.png"
+                }
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    // TODO\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "Serial.begin(115200);",
+                "code": "Serial.available()",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790096"
+    },
+    {
+        "eid": "45153",
+        "cid": "82808",
+        "name": "@[Image](image) Seri Porttan Bayt Oku",
+        "opcode": "serialRead",
+        "blockType": "string",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/ad8f512a_robotumbeyazlogokucuk.png"
+                }
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n    return await new Promise(resolve => {\n        arduinoBoard.serialRead(arduinoBoard.SERIAL_PORT_IDs.HW_SERIAL1, (value) => {\n            resolve(value);\n        })\n    })\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "Serial.begin(115200);",
+                "code": "Serial.read()",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790097"
+    },
+    {
+        "eid": "45153",
+        "cid": "82809",
+        "opcode": "mapping",
+        "blockType": "number",
+        "name": "@[Image](image) @[Number](number) Değerini ( @[Number](number), @[Number](number) ) Aralığından ( @[Number](number), @[Number](number) ) Aralığına Oranla",
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "gap": 12,
+        "checkboxInFlyout": false,
+        "generatorCode": false,
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/cdfa637e_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "value",
+                "val": 50
+            },
+            {
+                "type": "number",
+                "name": "fromLow",
+                "val": 1
+            },
+            {
+                "type": "number",
+                "name": "fromHigh",
+                "val": 100
+            },
+            {
+                "type": "number",
+                "name": "toLow",
+                "val": 1
+            },
+            {
+                "type": "number",
+                "name": "toHigh",
+                "val": 1000
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    let value = parseInt(args.value) || 0;\n    let fromLow = parseInt(args.fromLow) || 0;\n    let fromHigh = parseInt(args.fromHigh) || 0;\n    let toLow = parseInt(args.toLow) || 0;\n    let toHigh = parseInt(args.toHigh) || 0;\n    return parseInt((value - fromLow) / (fromHigh - fromLow) * (toHigh - toLow) + toLow) || 0;\n}"
+        },
+        "sort": 999,
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "",
+                "code": "(args)=>{\r\n    let value = args.value!='None'?args.value:0;\r\n    let fromLow = args.fromLow!='None'?args.fromLow:0;\r\n    let fromHigh = args.fromHigh!='None'?args.fromHigh:0;\r\n    let toLow = args.toLow!='None'?args.toLow:0;\r\n    let toHigh = args.toHigh!='None'?args.toHigh:0;\r\n    return `map(${value}, ${fromLow}, ${fromHigh}, ${toLow}, ${toHigh})`;\r\n}",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790098"
+    },
+    {
+        "eid": "45153",
+        "cid": "82809",
+        "name": "@[Image](image) @[Number](number) Değerini ( @[Number](number), @[Number](number) ) Aralığında Sınırla",
+        "opcode": "constraint",
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/5e0effe5_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "x",
+                "val": 50
+            },
+            {
+                "type": "number",
+                "name": "a",
+                "val": 1
+            },
+            {
+                "type": "number",
+                "name": "b",
+                "val": 100
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    let x = Number(args.x) || 0;\n    let a = Number(args.a) || 0;\n    let b = Number(args.b) || 0;\n    let result;\n    if (x < a) {\n        result = a;\n    } else if (x > b) {\n        result = b;\n    } else {\n        result = x;\n    }\n    if (result.toString().includes('.')) {\n        result = result.toFixed(2);\n    }\n    return result;\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "",
+                "code": "(args, app, device, block) => {\r\n    let x = args.x!='None'?args.x:0;\r\n    let a = args.a!='None'?args.a:0;\r\n    let b = args.b!='None'?args.b:0;\r\n    return `constrain(${x}, ${a}, ${b})`;\r\n}",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790099"
+    },
+    {
+        "eid": "45153",
+        "cid": "82809",
+        "name": "@[Image](image) @[Number](number) Sayısını @[Dropdown](fieldMenu) Olarak Çevir",
+        "opcode": "typeConversion",
+        "blockType": "number",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/3dc9acf9_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "NUMBER",
+                "val": 123
+            },
+            {
+                "type": "fieldMenu",
+                "name": "TYPE",
+                "val": "int",
+                "menus": [
+                    {
+                        "text": "Tam Sayı",
+                        "value": "int"
+                    },
+                    {
+                        "text": "Ondalık Sayı",
+                        "value": "float"
+                    },
+                    {
+                        "text": "Metin",
+                        "value": "string"
+                    }
+                ]
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    let num = Number(args.NUMBER) || 0;\n    let type = args.TYPE;\n    switch (type) {\n        case 'int': return parseInt(num);\n        case 'float': return Number(num).toFixed(2);\n        case 'string': return String(num);\n    }\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "",
+                "code": "(args, app, device, block) => {\r\n    let num = args.NUMBER;\r\n    let type = args.TYPE;\r\n    if(num=='None'){\r\n        num = 0;\r\n    }\r\n    switch (type) {\r\n        case 'int': return `String(${num}).toInt()`; \r\n        case 'float': return `String(${num}).toFloat()`; \r\n        case 'string': return `String(${num})`; \r\n    }\r\n}",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790100"
+    },
+    {
+        "eid": "45153",
+        "cid": "82809",
+        "name": "@[Image](image) @[Number](number) Sayısını ASCII Karakterine Çevir",
+        "opcode": "ASCIICharConversion",
+        "blockType": "string",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/65fc438f_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "NUMBER",
+                "val": 97
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    if (Number(args.NUMBER) < 32 || Number(args.NUMBER) > 126) {\n        return '';\n    }\n    return String.fromCharCode(args.NUMBER);\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "",
+                "code": "/*{{\r\n    (function(num) {\r\n        let code = '';\r\n        if(num=='None'){\r\n            num = 0;\r\n        }\r\n        code = \"String(char(\" + num + \"))\";\r\n        return code;\r\n    })(this.NUMBER)\r\n}}*/",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1760608890,
+        "uid": 2978726,
+        "id": "790101"
+    },
+    {
+        "eid": "45153",
+        "cid": "82809",
+        "name": "@[Image](image) @[String](string) Karakterini ASCII Sayısına Çevir",
+        "opcode": "ASCIINumConversion",
+        "blockType": "number",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/ecd1429a_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "string",
+                "name": "STRING",
+                "val": "a",
+                "checkNumber": false
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n    let str = args.STRING.toString();\n    if (str != '' && str.charCodeAt(0) >= 32 && str.charCodeAt(0) <= 126) {\n        return str.charCodeAt(0);\n    } else {\n        return '0';\n    }\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "",
+                "setup": "",
+                "code": "(args, app, device, block) => {\r\n    let str = args.STRING;\r\n    if(str=='None'){\r\n        str = '';\r\n    }\r\n    str = str.replace(/\"/g,'').toString() || '';\r\n    if (str != '' && str.charCodeAt(0) >= 32 && str.charCodeAt(0) <= 126) {\r\n        let code = '';\r\n        str = 'String('+args.STRING+')[0]';\r\n        code = \"toascii(\" + str + \")\";\r\n        return code;\r\n    } else {\r\n        return '0';\r\n    }\r\n}",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1760620819,
+        "uid": 2978726,
+        "id": "790102"
+    },
+    {
+        "eid": "45153",
+        "cid": "82810",
+        "name": "@[Image](image)  Ultrasonik Sensör Trig Pini @[Number](number) Echo Pini @[Number](number) Mesafesi",
+        "opcode": "getULTrasonic",
+        "blockType": "number",
+        "checkboxInFlyout": false,
+        "gap": 36,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/6f1a5d1b_robotumbeyazlogokucuk.png"
+                }
+            },
+            {
+                "type": "number",
+                "name": "number_2",
+                "val": 1
+            },
+            {
+                "type": "number",
+                "name": "number_3",
+                "val": 1
+            }
+        ],
+        "handler": {
+            "onRun": "async (args, app, device, block) => {\n  let port1 = parseInt(args.PORT1);\n  let port2 = parseInt(args.PORT2);\n  await engine.DoubleGPIO(port1, port2).getData();\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "float getDistance(int trig,int echo){\r\n    pinMode(trig,OUTPUT);\r\n    digitalWrite(trig,LOW);\r\n    delayMicroseconds(2);\r\n    digitalWrite(trig,HIGH);\r\n    delayMicroseconds(10);\r\n    digitalWrite(trig,LOW);\r\n    pinMode(echo, INPUT);\r\n    return pulseIn(echo,HIGH,30000)/58.0;\r\n}",
+                "setup": "",
+                "code": "getDistance(/*{{this.PORT1 === 'None' ? 0 : this.PORT1}}*/,/*{{this.PORT2 === 'None' ? 0 : this.PORT2}}*/)",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1768310490,
+        "uid": 2978726,
+        "id": "790103"
+    },
+    {
+        "eid": "45153",
+        "cid": "82810",
+        "name": "@[Image](image) Zamanlayıcı",
+        "opcode": "getTimer",
+        "blockType": "number",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/d188c4a4_robotumbeyazlogokucuk.png"
+                }
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n  // TODO\n  return (((new Date()).getTime() - lastTime) / 1000).toFixed(3);\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "[\r\n'double currentTime = 0;',\r\n'double lastTime = 0;',\r\n`double getLastTime(){\r\n    \treturn currentTime = millis()/1000.0 - lastTime;\r\n}`\r\n]",
+                "setup": "",
+                "code": "getLastTime()",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760620819,
+        "modify_time": 1768310499,
+        "uid": 2978726,
+        "id": "790104"
+    },
+    {
+        "eid": "45153",
+        "cid": "82810",
+        "name": "@[Image](image) Zamanlayıcıyı Sıfırla",
+        "opcode": "resetTimer",
+        "blockType": "command",
+        "checkboxInFlyout": false,
+        "gap": 12,
+        "disableOnline": false,
+        "disableOffline": false,
+        "generatorCode": false,
+        "blockState": "incomplete",
+        "sort": 999,
+        "platform": [
+            "mblockpc",
+            "mblockweb"
+        ],
+        "hidden": false,
+        "args": [
+            {
+                "type": "image",
+                "name": "ICON",
+                "val": {
+                    "name": "robotum beyaz logo kucuk.png",
+                    "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/4260b29e_robotumbeyazlogokucuk.png"
+                }
+            }
+        ],
+        "handler": {
+            "onRun": "(args, app, device, block) => {\n  lastTime = (new Date()).getTime();\n}"
+        },
+        "codes": {
+            "arduinoc": {
+                "include": "",
+                "lib": "",
+                "declare": "[\r\n  'double currentTime = 0;',\r\n  'double lastTime = 0;'\r\n]",
+                "setup": "",
+                "code": "lastTime = millis()/1000.0;",
+                "_loop": ""
+            }
+        },
+        "create_time": 1760608890,
+        "modify_time": 1768310507,
+        "uid": 2978726,
+        "id": "790105"
+    }
+]

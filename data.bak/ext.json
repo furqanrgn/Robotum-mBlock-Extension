@@ -1,0 +1,178 @@
+{
+    "device": true,
+    "enableCode": true,
+    "shouldConnect": [
+        "serialport"
+    ],
+    "enableOnline": [
+        "serialport"
+    ],
+    "enableUpload": [
+        "serialport"
+    ],
+    "defaultOnline": false,
+    "identify": "robotum_uno2",
+    "version": "0.0.1",
+    "name": "Robotum Uno1",
+    "homepage": "https://robotum.net/",
+    "icon": {
+        "name": "1650316777144.jpg",
+        "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/d6c8cad5_1650316777144.jpg"
+    },
+    "platform": [
+        "mblockpc",
+        "mblockweb"
+    ],
+    "excludeBlocks": [],
+    "sort": 999,
+    "options": {
+        "connect": {
+            "serialport": [
+                {
+                    "key": "baudRate",
+                    "value": "115200"
+                },
+                {
+                    "key": "vendorId",
+                    "value": "0x2A03"
+                },
+                {
+                    "key": "manufacturer",
+                    "value": ""
+                }
+            ],
+            "ble": [
+                {
+                    "key": "channel",
+                    "value": "1"
+                },
+                {
+                    "key": "manufacturer",
+                    "value": "arduino"
+                }
+            ]
+        },
+        "upload": {
+            "driver": {
+                "name": "stk500v1",
+                "isCustom": false
+            },
+            "middlewares": [
+                {
+                    "name": "pinMode",
+                    "isCustom": true,
+                    "code": "/**\n * Custom Upload Middleware\n * \n * @param {AppContext} app\n * @param {DeviceContext} device\n * @param {String} code\n * @param {Object} params\n * @param {Function} logH\n * @param {Function} progessH\n */\n(app, device, code, params, logH, progessH) => {\n    // process code here\n    code = code.replace(/void setup\\(\\) \\{[\\s\\S]*?\\}/, function (str) {\n        let arr = str.split('\\n');\n        let result = [];\n        arr.forEach(item => {\n            if (item.indexOf('pinMode') > -1) {\n                if (result.indexOf(item) == -1) {\n                    result.push(item);\n                }\n            } else {\n                result.push(item);\n            }\n        })\n        return result.join('\\n');\n    })\n    return code;\n}"
+                }
+            ]
+        },
+        "firmware": {
+            "driver": {
+                "name": "stk500v1",
+                "isCustom": false
+            },
+            "setting": "({\n    handle: (app, device, info) => {\n        const uploaderUI = app.getService('system.ui.firmware.uploader');\n        if (uploaderUI) {\n            uploaderUI.onOK((data) => {\n                device.uploadFirmware(data);\n            })\n            uploaderUI.onFail((err) => {\n                console.error(err);\n            })\n            uploaderUI.open(info);\n        }\n    },\n    check: () => {\n        return new Promise(async (resolve) => {\n            var latest = '2.5';\n            clearTimeout(reportVersionTimeout);\n            if (!arduinoBoard) {\n                await new Promise(res => {\n                    setTimeout(res, 100);\n                })\n            }\n            if (!arduinoBoard) {\n                resolve(true);\n                return;\n            }\n            reportVersionTimeout = setTimeout(() => {\n                console.log('should update firwarm!!');\n                resolve(true);\n            }, 5100)\n            function versionHandler(e) {\n                clearTimeout(reportVersionTimeout);\n                console.log('firmata version: ', `${arduinoBoard.version.major}.${arduinoBoard.version.minor}`)\n                let shouldUpdate = latest !== `${arduinoBoard.version.major}.${arduinoBoard.version.minor}`;\n                arduinoBoard.removeListener('reportversion', versionHandler);\n                resolve(shouldUpdate);\n            }\n            arduinoBoard.removeListener('reportversion', versionHandler);\n            arduinoBoard.on('reportversion', versionHandler);\n        })\n    }\n})",
+            "firmwares": [
+                {
+                    "id": "19314549",
+                    "name": "Online Firmware",
+                    "version": "2.5.1",
+                    "isDefault": false,
+                    "url": {
+                        "name": "7ec34a1121db4a929b8d2c327710ca54.hex",
+                        "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/d86ffcac_7ec34a1121db4a929b8d2c327710ca54.hex"
+                    }
+                }
+            ]
+        }
+    },
+    "tips": {
+        "connect": {
+            "serialport": {
+                "helpLink": "",
+                "tips": {
+                    "fail": [
+                        {
+                            "id": "6f3210e6",
+                            "text": "Lütfen USB kablosunun mevcut cihaza doğru şekilde bağlı olduğundan emin olun."
+                        },
+                        {
+                            "id": "bd8c60d6",
+                            "text": "Lütfen bağlanacak cihazın açık olduğundan emin olun."
+                        },
+                        {
+                            "id": "11bb578f",
+                            "text": "Şu anda yalnızca aynı anda tek bir cihaza bağlanmayı desteklemektedir. Başka bir bağlı cihaza bağlanmak, mevcut bağlı cihazın bağlantısını otomatik olarak kesecektir."
+                        }
+                    ]
+                }
+            },
+            "ble": {
+                "helpLink": ""
+            },
+            "hid": {
+                "helpLink": ""
+            },
+            "wifi": {
+                "helpLink": ""
+            },
+            "24g": {
+                "helpLink": ""
+            }
+        },
+        "upload": {
+            "helpLink": "",
+            "tips": {
+                "fail": [
+                    {
+                        "id": "5dfaedd1",
+                        "text": "Lütfen bu cihazın yapı taşlarının veya kodunun veri tiplerinin, parametre tiplerinin ve programlama mantığının program özelliklerine uygun olup olmadığını kontrol edin.\n"
+                    },
+                    {
+                        "id": "b754531f",
+                        "text": "Lütfen cihazı doğru şekilde bağlayıp bağlamadığınızı kontrol edin. Cihazı yeniden başlatıp tekrar bağlamayı deneyebilirsiniz."
+                    }
+                ]
+            }
+        },
+        "firmware": {
+            "helpLink": "",
+            "tips": {
+                "success": [
+                    {
+                        "id": "14cb65d2",
+                        "text": "Daha iyi bir deneyim için cihazınızı yeniden başlatıp tekrar bağlayabilirsiniz."
+                    }
+                ],
+                "fail": [
+                    {
+                        "id": "ed8cdbfe",
+                        "text": "Lütfen cihazınızın doğru şekilde bağlı olup olmadığını kontrol edin. Güncelleme işlemine başlamadan önce cihazınızı yeniden başlatıp tekrar bağlamayı deneyebilirsiniz."
+                    }
+                ]
+            }
+        }
+    },
+    "sourceFiles": [
+        {
+            "name": "serialport.js",
+            "url": "https://storage-eu.mblock.cc/ext-eu/extlist/prod/custom/f9b8daef_serialport.js",
+            "fileData": ""
+        }
+    ],
+    "code": "// enter your javascript code here\nimport { serialPort } from 'https://mblock-expanded.oss-cn-shenzhen.aliyuncs.com/015e089251944dd28644bb5aaf266b15.js';\nlet lastTime = 0;\nlet arduinoBoard;\nlet reportVersionTimeout;",
+    "handler": "\nconst ExtHandler = {\n\n    // when extension is loaded\n    onLoad(app, target) {\n    },\n\n    // when extension is unloaded\n    onUnload(app) {\n        // TODO\n    },\n\n    // when device is connected\n    onConnect(app, device) {\n        // TODO\n    },\n\n    // when device is disconnected\n    onDisconnect(app, device) {\n        // TODO\n    },\n\n    // when stop button is clicked\n    onStopAll(app, device) {\n        // TODO\n    },\n\n    // before switch to upload mode\n    beforeChangeUploadMode(app, device) {\n        // TODO\n        return true;\n    },\n\n    // before switch to debug mode\n    beforeChangeDebugMode(app, device) {\n        // TODO\n        return true;\n    },\n\n    // after switched to upload mode\n    afterChangeUploadMode(app, device) {\n        // TODO\n        return true;\n    },\n\n    // after switched to debug mode\n    afterChangeDebugMode(app, device) {\n        // TODO\n        return true;\n    },\n\n    // when device is selected\n    onSelect(app, device) {\n        // TODO\n    },\n\n    // when device is unselected\n    onUnselect(app, device) {\n        // TODO\n    },\n\n    // before upload code\n    beforeCodeUpload(app, device) {\n        // TODO\n    },\n\n    // after code uploaded\n    afterCodeUpload(app, device) {\n        // TODO\n    },\n\n    // when receiving and reading byte\n    onRead(app, device) {\n        // TODO\n    }\n}\n",
+    "codeTypes": [
+        "arduinoc"
+    ],
+    "generator": {
+        "arduinoc": {
+            "template": "// generated by mBlock5 for <your product>\n// codes make you happy\n\n//( include //)\n#include <Arduino.h>\n//( lib //)\n\n//({\n    this.$ALL_VARIABLES.length==0?'':this.$ALL_VARIABLES.map(v=>\"float \"+v+\" = 0;\").join('\\\\n')\n}//)\n\n//( declare //)\n\n\nvoid _delay(float seconds) {\n  long endTime = millis() + seconds * 1000;\n  while(millis() < endTime) _loop();\n}\n\n//(\nvoid setup() {\n  //( setup //)\n  //( code //)\n}\n//)\n\nvoid _loop() {\n  //( _loop //)\n}\n\nvoid loop() {\n  _loop();\n}",
+            "generator": "({\n  lang: 'arduinoc',\n  template: `<%=template%>`,\n  splitor: {\n    frame: {\n      left: \"//(\",\n      right: \"//)\",\n    },\n    expression: {\n      left: \"/*{\",\n      right: \"}*/\",\n    }\n  },\n  reducers: [\n    {\n      name: 'include',\n      reduce: (codes) => {\n        let codes1 = []\n        for (let code of codes) {\n          let codeStr = '';\n          if (typeof code === 'string') {\n            codeStr = code;\n          } else if (typeof code === 'function') {\n            codeStr = code();\n          }\n          if (codes1.indexOf(codeStr) === -1) {\n            codes1.push(codeStr);\n          }\n        }\n        if (codes1.length === 0) {\n          return undefined;\n        }\n        return codes1.map(code => {\n          return '#include ' + code;\n        }).join('\\n') + '\\n'\n      }\n    }\n  ]\n})",
+            "snippets": "",
+            "sources": ""
+        }
+    },
+    "main": "",
+    "originVersion": "0.0.1",
+    "id": "45153"
+}
